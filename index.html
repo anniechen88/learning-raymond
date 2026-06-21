@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷蒙三十數位生態系學習導航 - 羊毛氈版</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Nunito & Zen Maru Gothic for rounded, soft look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Load FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            /* Use soft rounded fonts */
+            font-family: 'Nunito', 'Zen Maru Gothic', sans-serif;
+            background-color: #F8F3EB; /* Soft warm beige */
+            color: #5C4D43; /* Warm dark brown */
+        }
+
+        /* Wool felt global noise overlay */
+        .felt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+        }
+
+        /* Plush, stuffed card effect */
+        .plush-card {
+            background-color: #FCF9F2;
+            border-radius: 36px;
+            box-shadow: 
+                10px 10px 20px rgba(190, 175, 160, 0.25),
+                -10px -10px 20px rgba(255, 255, 255, 0.9),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.8),
+                inset -3px -3px 8px rgba(190, 175, 160, 0.1);
+            border: 4px solid #FFFFFF;
+        }
+
+        /* Plush button effect */
+        .plush-button {
+            border-radius: 9999px;
+            box-shadow: 
+                5px 5px 12px rgba(190, 175, 160, 0.3),
+                -5px -5px 12px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.05);
+            border: 3px solid rgba(255,255,255,0.6);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .plush-button:active {
+            box-shadow: 
+                inset 4px 4px 10px rgba(190, 175, 160, 0.4),
+                inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+            transform: scale(0.96);
+        }
+
+        /* Felt ball (for icons and timeline dots) */
+        .felt-ball {
+            border-radius: 50%;
+            box-shadow: 
+                4px 4px 8px rgba(190, 175, 160, 0.3),
+                -2px -2px 6px rgba(255, 255, 255, 0.8),
+                inset 3px 3px 6px rgba(255, 255, 255, 0.6),
+                inset -3px -3px 6px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Yarn line for timeline */
+        .yarn-line {
+            border-left: 8px dashed #E8D5C4;
+            border-radius: 4px;
+        }
+
+        /* Text gradient for warm look */
+        .warm-gradient-text {
+            background: linear-gradient(to right, #E06B6B, #E5A95B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased leading-relaxed relative selection:bg-[#E06B6B] selection:text-white">
+
+    <!-- Texture Overlay -->
+    <div class="felt-overlay"></div>
+
+    <!-- Header / Hero Section -->
+    <header class="bg-gradient-to-br from-[#FFF0F0] via-[#FCF4E3] to-[#EAF2EC] pt-24 pb-16 px-4 relative overflow-hidden rounded-b-[48px] shadow-[0_10px_30px_rgba(190,175,160,0.15)] mb-12 border-b-4 border-white">
+        <div class="container mx-auto max-w-4xl text-center relative z-10">
+            <div class="inline-block py-2 px-6 rounded-full bg-white text-[#E06B6B] text-sm font-bold mb-6 felt-ball">
+                <i class="fa-solid fa-paw mr-2"></i> Lifehacker Guide
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black mb-6 tracking-tight text-[#5C4D43]">
+                雷蒙三十 <span class="warm-gradient-text">數位生態系</span> 導航
+            </h1>
+            <p class="text-lg md:text-xl text-[#8A7B70] mb-10 max-w-2xl mx-auto font-medium">
+                「怎麼工作，比你努力工作更重要；聰明工作，好好生活。」<br>
+                一起探索柔軟又強大的數位花園吧！
+            </p>
+            <a href="#roadmap" class="inline-flex items-center gap-2 bg-[#F29F8D] hover:bg-[#E08A77] text-white font-bold text-lg py-4 px-10 plush-button text-[#5C4D43] bg-white">
+                <span class="text-[#E06B6B]">開始探索</span> <i class="fa-solid fa-arrow-down text-[#E06B6B]"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pb-24">
+        <!-- Section 1: 4 Core Websites -->
+        <section class="container mx-auto px-4 max-w-6xl mb-20">
+            <div class="text-center mb-12 flex flex-col items-center">
+                <div class="w-12 h-12 bg-[#FCE8E8] text-[#E06B6B] text-xl flex items-center justify-center mb-4 felt-ball">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+                <h2 class="text-3xl font-black text-[#5C4D43] mb-3">一、 4 大核心溫馨小屋</h2>
+                <p class="text-[#8A7B70] font-medium">點擊軟綿綿的按鈕，即可前往該網站探索</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- Card 1: Official Website -->
+                <div class="plush-card p-8 group flex flex-col h-full relative">
+                    <div class="w-20 h-20 bg-[#E3F0FC] text-[#5B95E5] text-3xl flex items-center justify-center mb-6 felt-ball group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-[#5C4D43]">1. 雷蒙三十（官網）</h3>
+                    <p class="text-[#5B95E5] font-bold mb-4 text-sm bg-[#E3F0FC]/50 inline-block px-3 py-1 rounded-full w-fit">內容樞紐・免費資源</p>
+                    <ul class="text-[#7A6B61] space-y-3 mb-8 flex-grow font-medium">
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>深度文章：</strong>AI 應用、工作心法。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>雷蒙週報：</strong>週末科技與生活讀物。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>免費資源：</strong>實戰地圖、免費 Notion 模板。</li>
+                    </ul>
+                    <a href="https://raymondhouch.com" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#F4F1EA] text-[#5C4D43] font-bold py-4 px-4 plush-button">
+                        去官網逛逛 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm text-[#8A7B70]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Lifehacker -->
+                <div class="plush-card p-8 group flex flex-col h-full relative">
+                    <div class="w-20 h-20 bg-[#F4E3FC] text-[#B06BDE] text-3xl flex items-center justify-center mb-6 felt-ball group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-[#5C4D43]">2. 生活黑客研究院</h3>
+                    <p class="text-[#B06BDE] font-bold mb-4 text-sm bg-[#F4E3FC]/50 inline-block px-3 py-1 rounded-full w-fit">高階課程・模板商城</p>
+                    <ul class="text-[#7A6B61] space-y-3 mb-8 flex-grow font-medium">
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>高強度營隊：</strong>Notion 實戰陪跑營。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>精準迷你課：</strong>Heptabase、AI 自動化。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>模板商城：</strong>LifeOS 人生管理系統。</li>
+                    </ul>
+                    <a href="https://lifehacker.tw/" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#F4F1EA] text-[#5C4D43] font-bold py-4 px-4 plush-button">
+                        進研究院上課 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm text-[#8A7B70]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Notion Island -->
+                <div class="plush-card p-8 group flex flex-col h-full relative">
+                    <div class="w-20 h-20 bg-[#E3FCEF] text-[#51B882] text-3xl flex items-center justify-center mb-6 felt-ball group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-[#5C4D43]">3. 雷蒙的數字小島</h3>
+                    <p class="text-[#51B882] font-bold mb-4 text-sm bg-[#E3FCEF]/50 inline-block px-3 py-1 rounded-full w-fit">個人數位花園展示</p>
+                    <ul class="text-[#7A6B61] space-y-3 mb-8 flex-grow font-medium">
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>實體展示：</strong>完全用 Notion 搭建的網站。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>大腦網狀庫：</strong>隨筆、讀書筆記大公開。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>排版觀摩：</strong>學習大師級的頁面排版。</li>
+                    </ul>
+                    <a href="https://raymondhouch.notion.site/" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#F4F1EA] text-[#5C4D43] font-bold py-4 px-4 plush-button">
+                        登陸數字小島 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm text-[#8A7B70]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: Hahow Course -->
+                <div class="plush-card p-8 group flex flex-col h-full relative">
+                    <div class="w-20 h-20 bg-[#FCF0E3] text-[#E5975B] text-3xl flex items-center justify-center mb-6 felt-ball group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-[#5C4D43]">4. Hahow 實戰課</h3>
+                    <p class="text-[#E5975B] font-bold mb-4 text-sm bg-[#FCF0E3]/50 inline-block px-3 py-1 rounded-full w-fit">經典預錄線上課程</p>
+                    <ul class="text-[#7A6B61] space-y-3 mb-8 flex-grow font-medium">
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>萬人神課：</strong>創下萬人購課紀錄。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>核心打底：</strong>PARA 與 GTD 系統。</li>
+                        <li><i class="fa-solid fa-star text-[#F2C46D] mr-2"></i><strong>無壓力學習：</strong>自主步調，從零到一。</li>
+                    </ul>
+                    <a href="https://hahow.in/cr/notion-hahow" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#F4F1EA] text-[#5C4D43] font-bold py-4 px-4 plush-button">
+                        去 Hahow 上課 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm text-[#8A7B70]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quick Reference Table -->
+        <section class="container mx-auto px-4 max-w-5xl mb-24">
+            <div class="plush-card p-6 md:p-10">
+                <div class="flex flex-col md:flex-row items-center gap-4 mb-8 text-center md:text-left">
+                    <div class="w-14 h-14 bg-[#F2E5D5] text-[#A67C52] flex items-center justify-center text-2xl felt-ball shrink-0">
+                        <i class="fa-solid fa-map"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-black text-[#5C4D43]">二、 迷路指南：需求對照表</h2>
+                        <p class="text-[#8A7B70] mt-1 font-medium">遇到這些情況，該去找哪個精靈？</p>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="text-[#A67C52] border-b-4 border-[#F2E5D5]">
+                                <th class="p-4 font-bold text-lg w-1/3">你的需求 / 煩惱</th>
+                                <th class="p-4 font-bold text-lg w-1/4">推薦前往的房間</th>
+                                <th class="p-4 font-bold text-lg">行動建議</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-[#7A6B61] font-medium">
+                            <tr class="border-b-2 border-[#F2E5D5] border-dashed hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「新手入門，想要免費資源與好文章」</td>
+                                <td class="p-4"><a href="https://raymondhouch.com/free-kits/" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">官網：免費資源區 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">下載實戰地圖或領取 PAI 模板。</td>
+                            </tr>
+                            <tr class="border-b-2 border-[#F2E5D5] border-dashed hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「想在週末看點有趣的科技與工作法」</td>
+                                <td class="p-4"><a href="https://raymondhouch.com" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">雷蒙三十官網 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">於首頁填寫 Email 訂閱《雷蒙週報》。</td>
+                            </tr>
+                            <tr class="border-b-2 border-[#F2E5D5] border-dashed hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「想用最省錢的方式，系統化學 Notion」</td>
+                                <td class="p-4"><a href="https://hahow.in/cr/notion-hahow" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">Hahow 課程頁 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">購買預錄影片，自己慢慢看、跟著做。</td>
+                            </tr>
+                            <tr class="border-b-2 border-[#F2E5D5] border-dashed hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「想參加有助教陪伴的高強度練功營」</td>
+                                <td class="p-4"><a href="https://lifehacker.tw/" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">生活黑客研究院 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">報名最新一屆《Notion 實戰訓練營》。</td>
+                            </tr>
+                            <tr class="border-b-2 border-[#F2E5D5] border-dashed hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「想學 AI 自動化或 Heptabase 筆記術」</td>
+                                <td class="p-4"><a href="https://lifehacker.tw/" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">生活黑客研究院 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">選購對應的最新迷你課程。</td>
+                            </tr>
+                            <tr class="hover:bg-[#FAF6ED] transition">
+                                <td class="p-4">「想看 Notion 的排版極限跟生活雜記」</td>
+                                <td class="p-4"><a href="https://raymondhouch.notion.site/" target="_blank" class="text-[#E06B6B] hover:text-[#C45454] font-bold">雷蒙的數字小島 <i class="fa-solid fa-arrow-right text-sm"></i></a></td>
+                                <td class="p-4">當作逛展覽一樣瀏覽、臨摹排版。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Learning Roadmap -->
+        <section id="roadmap" class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-1 rounded-full bg-[#E5F2EA] text-[#42A169] font-bold text-sm mb-3 felt-ball">
+                    Step by Step
+                </div>
+                <h2 class="text-3xl font-black text-[#5C4D43]">三、 5 階段毛線球成長路線</h2>
+                <p class="text-[#8A7B70] mt-3 font-medium">一步一步，編織出屬於你的超級工作流</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative yarn-line ml-6 md:ml-12 space-y-16 py-4">
+                
+                <!-- Stage 1 -->
+                <div class="relative pl-10 md:pl-16">
+                    <div class="absolute w-12 h-12 bg-[#E3F0FC] text-[#5B95E5] felt-ball -left-[28px] top-4 flex items-center justify-center font-black text-xl z-10 border-4 border-[#F8F3EB]">1</div>
+                    <div class="plush-card p-6 md:p-8">
+                        <span class="text-sm font-bold text-[#5B95E5] mb-2 inline-block bg-[#E3F0FC]/50 px-3 py-1 rounded-full">無痛啟蒙</span>
+                        <h3 class="text-2xl font-black text-[#5C4D43] mb-3">免費資源 + 培養手感</h3>
+                        <p class="text-[#7A6B61] mb-5 font-medium leading-relaxed">先理解雷蒙的邏輯是否適合你。不花一分錢，獲取最高價值的資訊，感受工具的魅力。</p>
+                        <div class="bg-[#F8F5F0] p-5 rounded-3xl border-2 border-[#E8D5C4]/50">
+                            <strong class="text-[#8A7B70] block mb-3 font-bold"><i class="fa-solid fa-wrench mr-2 text-[#D9A373]"></i>動手做做看：</strong>
+                            <ol class="list-decimal list-inside text-[#7A6B61] space-y-2 font-medium">
+                                <li>訂閱 <a href="https://raymondhouch.com" target="_blank" class="text-[#E06B6B] hover:underline font-bold">雷蒙週報</a>，每週末閱讀。</li>
+                                <li>下載 <a href="https://raymondhouch.com/free-kits/" target="_blank" class="text-[#E06B6B] hover:underline font-bold">免費資源</a>，領取 PAI 模板。</li>
+                                <li>把模板匯入自己的 Notion 玩玩看。</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="relative pl-10 md:pl-16">
+                    <div class="absolute w-12 h-12 bg-[#FCF0E3] text-[#E5975B] felt-ball -left-[28px] top-4 flex items-center justify-center font-black text-xl z-10 border-4 border-[#F8F3EB]">2</div>
+                    <div class="plush-card p-6 md:p-8">
+                        <span class="text-sm font-bold text-[#E5975B] mb-2 inline-block bg-[#FCF0E3]/50 px-3 py-1 rounded-full">觀念打底</span>
+                        <h3 class="text-2xl font-black text-[#5C4D43] mb-3">核心工具基礎建構</h3>
+                        <p class="text-[#7A6B61] mb-5 font-medium leading-relaxed">不再盲目套模板，而是理解「工具背後的問題解決思維」（如 PARA 框架、GTD 系統）。</p>
+                        <div class="bg-[#F8F5F0] p-5 rounded-3xl border-2 border-[#E8D5C4]/50">
+                            <strong class="text-[#8A7B70] block mb-3 font-bold"><i class="fa-solid fa-wrench mr-2 text-[#D9A373]"></i>動手做做看：</strong>
+                            <ul class="list-disc list-inside text-[#7A6B61] space-y-2 font-medium">
+                                <li>投資 <a href="https://hahow.in/cr/notion-hahow" target="_blank" class="text-[#E06B6B] hover:underline font-bold">Hahow 經典預錄課程</a>。</li>
+                                <li>親手把凌亂的筆記整理進 Notion。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="relative pl-10 md:pl-16">
+                    <div class="absolute w-12 h-12 bg-[#F4E3FC] text-[#B06BDE] felt-ball -left-[28px] top-4 flex items-center justify-center font-black text-xl z-10 border-4 border-[#F8F3EB]">3</div>
+                    <div class="plush-card p-6 md:p-8">
+                        <span class="text-sm font-bold text-[#B06BDE] mb-2 inline-block bg-[#F4E3FC]/50 px-3 py-1 rounded-full">局部實戰</span>
+                        <h3 class="text-2xl font-black text-[#5C4D43] mb-3">擴展至 AI 與筆記流</h3>
+                        <p class="text-[#7A6B61] mb-5 font-medium leading-relaxed">讓 AI 幫你釋放生產力，解決特定場景的痛點，組合多種數位工具。</p>
+                        <div class="bg-[#F8F5F0] p-5 rounded-3xl border-2 border-[#E8D5C4]/50">
+                            <strong class="text-[#8A7B70] block mb-3 font-bold"><i class="fa-solid fa-wrench mr-2 text-[#D9A373]"></i>前往研究院選修：</strong>
+                            <ul class="list-disc list-inside text-[#7A6B61] space-y-2 font-medium">
+                                <li>整理網狀思路 ➔ 《Heptabase 筆記課》</li>
+                                <li>節省文書時間 ➔ 《AI 自動化 (n8n)》</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="relative pl-10 md:pl-16">
+                    <div class="absolute w-12 h-12 bg-[#FCE8E8] text-[#E06B6B] felt-ball -left-[28px] top-4 flex items-center justify-center font-black text-xl z-10 border-4 border-[#F8F3EB]">4</div>
+                    <div class="plush-card p-6 md:p-8">
+                        <span class="text-sm font-bold text-[#E06B6B] mb-2 inline-block bg-[#FCE8E8]/50 px-3 py-1 rounded-full">系統落地</span>
+                        <h3 class="text-2xl font-black text-[#5C4D43] mb-3">脫胎換骨的訓練營</h3>
+                        <p class="text-[#7A6B61] mb-5 font-medium leading-relaxed">在專業助教陪跑下，徹底打造出一套陪伴你一生的 LifeOS，治好資訊焦慮。</p>
+                        <div class="bg-[#F8F5F0] p-5 rounded-3xl border-2 border-[#E8D5C4]/50">
+                            <strong class="text-[#8A7B70] block mb-3 font-bold"><i class="fa-solid fa-wrench mr-2 text-[#D9A373]"></i>動手做做看：</strong>
+                            <ul class="list-disc list-inside text-[#7A6B61] space-y-2 font-medium">
+                                <li>報名最新一屆 <a href="https://lifehacker.tw/" target="_blank" class="text-[#E06B6B] hover:underline font-bold">《Notion 實戰訓練營》</a>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 5 -->
+                <div class="relative pl-10 md:pl-16">
+                    <div class="absolute w-12 h-12 bg-[#EAF2EC] text-[#51B882] felt-ball -left-[28px] top-4 flex items-center justify-center font-black text-xl z-10 border-4 border-[#F8F3EB]">5</div>
+                    <div class="plush-card p-6 md:p-8 border-4 border-[#EAF2EC]">
+                        <span class="text-sm font-bold text-[#51B882] mb-2 inline-block bg-[#EAF2EC]/50 px-3 py-1 rounded-full">持續升級</span>
+                        <h3 class="text-2xl font-black text-[#5C4D43] mb-3">實踐超級個體與一人公司</h3>
+                        <p class="text-[#7A6B61] mb-5 font-medium leading-relaxed">將數位工具升級為「商業變現」的武器，學習大師級的覆盤，真正掌握人生主導權。</p>
+                        <div class="bg-[#F8F5F0] p-5 rounded-3xl border-2 border-[#E8D5C4]/50">
+                            <strong class="text-[#8A7B70] block mb-3 font-bold"><i class="fa-solid fa-crown mr-2 text-[#F2C46D]"></i>進階目標：</strong>
+                            <ul class="list-disc list-inside text-[#7A6B61] space-y-2 font-medium">
+                                <li>探索付費訂閱服務《生活黑客之路 Premium》。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-12 pb-8 text-center relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="w-16 h-1 bg-[#E8D5C4] rounded-full mx-auto mb-6"></div>
+            <p class="mb-2 text-[#8A7B70] font-bold">這是為你特製的「羊毛氈風格」學習導航 🧶</p>
+            <p class="text-sm text-[#A69B91] font-medium">內容版權與連結皆歸 <a href="https://raymondhouch.com" class="text-[#E06B6B] hover:text-[#C45454] transition font-bold">Raymond Houch</a> 所有。</p>
+        </div>
+    </footer>
+
+</body>
+</html>
